@@ -12,19 +12,19 @@ import java.util.List;
 
 public interface ExpenseRepository extends JpaRepository<Expense, Long> {
 
-    // Find all expenses of a user
-    List<Expense> findByUser(User user);
+    // Find all expenses for a user
+    List<Expense> findByRequester(User requester);
 
-    // Find expenses by category
-    List<Expense> findByUserAndCategory(User user, ExpenseCategory category);
+    // Find expenses by category for a user
+    List<Expense> findByRequesterAndCategory(User requester, ExpenseCategory category);
 
-    // Find expenses by date range
-    List<Expense> findByUserAndExpenseDateBetween(User user, LocalDate start, LocalDate end);
+    // Find expenses by date range for a user
+    List<Expense> findByRequesterAndExpenseDateBetween(User requester, LocalDate start, LocalDate end);
 
     // Aggregate: Total expenses for a user
-    @Query("SELECT SUM(e.amount) FROM Expense e WHERE e.user = :user")
-    BigDecimal getTotalExpensesByUser(User user);
+    @Query("SELECT SUM(e.amount) FROM Expense e WHERE e.requester = :requester")
+    BigDecimal getTotalExpensesByRequester(User requester);
 
-    // Count total number of expenses for a user
-    long countByUser(User user);
+    // Count total expenses for a user
+    long countByRequester(User requester);
 }

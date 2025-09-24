@@ -33,7 +33,7 @@ public class AuthService implements UserDetailsService {
                 .username(request.getUsername())
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
-                .roles(Set.of(Role.ROLE_MEMBER))
+                .roles(Set.of(Role.ROLE_USER))
                 .build();
 
         return userRepository.save(newUser);

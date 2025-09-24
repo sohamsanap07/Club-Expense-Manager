@@ -1,7 +1,7 @@
 package com.example.ClubExpenseManager.repository;
 
-import com.example.ClubExpenseManager.entity.User;
 import com.example.ClubExpenseManager.entity.Role;
+import com.example.ClubExpenseManager.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
@@ -12,14 +12,18 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     // Basic lookups
     Optional<User> findByEmail(String email);
+
     Optional<User> findByUsername(String username);
+
     boolean existsByEmail(String email);
+
     boolean existsByUsername(String username);
 
     // Admin features
 
     // Get all users with a specific role
-    List<User> findByRoles(Role role);
+    @Query("SELECT u FROM User u JOIN u.roles r WHERE r = :role")
+    List<User> findByRole(Role role);
 
     // Count total active users
     @Query("SELECT COUNT(u) FROM User u")
