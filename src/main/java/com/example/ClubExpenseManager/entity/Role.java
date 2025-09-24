@@ -4,5 +4,6 @@ package com.example.ClubExpenseManager.entity;
 
 public enum Role {
     ROLE_ADMIN,
-    ROLE_USER
+    ROLE_MEMBER,
+    REVENUE_MANAGER
 }

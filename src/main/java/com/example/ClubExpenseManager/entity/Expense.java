@@ -1,3 +1,4 @@
+// Expense.java
 package com.example.ClubExpenseManager.entity;
 
 import jakarta.persistence.*;
@@ -37,5 +38,9 @@ public class Expense {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+    private User requester;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "club_id", nullable = false)
+    private Club club;
 }

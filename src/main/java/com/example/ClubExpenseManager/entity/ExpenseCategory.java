@@ -10,3 +10,4 @@ public enum ExpenseCategory {
     DECORATION,
     OTHER
 }
+

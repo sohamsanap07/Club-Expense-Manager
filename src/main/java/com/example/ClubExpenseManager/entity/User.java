@@ -1,3 +1,4 @@
+// User.java
 package com.example.ClubExpenseManager.entity;
 
 import jakarta.persistence.*;
@@ -11,7 +12,7 @@ import java.util.Set;
 
 @Entity
 @Table(name = "users")
-@Data // Generates getters, setters, toString
+@Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -36,10 +37,12 @@ public class User implements UserDetails {
     @Column(name = "role")
     private Set<Role> roles;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @ManyToMany(mappedBy = "members")
+    private Set<Club> clubs;
+
+    @OneToMany(mappedBy = "requester", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Expense> expenses;
 
-    // UserDetails methods
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return roles.stream()
@@ -48,12 +51,9 @@ public class User implements UserDetails {
     }
 
     @Override
-    public String getPassword() {
-        return password; // must implement explicitly
+    public String getUsername() {
+        return email;  // login using email
     }
-
-    @Override
-    public String getUsername() { return email; } // login using email
 
     @Override
     public boolean isAccountNonExpired() { return true; }
