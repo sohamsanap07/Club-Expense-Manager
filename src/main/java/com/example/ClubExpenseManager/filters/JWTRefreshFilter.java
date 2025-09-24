@@ -9,9 +9,12 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 public class JWTRefreshFilter extends OncePerRequestFilter {
 
@@ -37,7 +40,12 @@ public class JWTRefreshFilter extends OncePerRequestFilter {
         JwtAuthenticationToken authenticationToken = new JwtAuthenticationToken(refreshToken); // creating authentication object
         Authentication authResult = authenticationManager.authenticate(authenticationToken);
         if(authResult.isAuthenticated()) {
-            String newToken = jwtUtil.generateToken(authResult.getName(), 15); //15min
+
+            Set<String> roles = authResult.getAuthorities().stream()
+                    .map(GrantedAuthority::getAuthority)
+                    .collect(Collectors.toSet());
+
+            String newToken = jwtUtil.generateToken(authResult.getName(), roles,  15); //15min
             response.setHeader("Authorization", "Bearer " + newToken);
         }
     }

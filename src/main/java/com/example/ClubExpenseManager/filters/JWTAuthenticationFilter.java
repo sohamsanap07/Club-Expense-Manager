@@ -9,11 +9,14 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.security.core.Authentication;
 import jakarta.servlet.http.Cookie;
 
 import java.io.IOException;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 public class JWTAuthenticationFilter extends OncePerRequestFilter {
 
@@ -42,12 +45,18 @@ public class JWTAuthenticationFilter extends OncePerRequestFilter {
         Authentication authResult = authenticationManager.authenticate(authToken);
 
         if(authResult.isAuthenticated()){
-            String token = jwtUtil.generateToken(authResult.getName(), 15); //15mins
+
+            // Extract roles as Strings from authorities
+            Set<String> roles = authResult.getAuthorities().stream()
+                    .map(GrantedAuthority::getAuthority)
+                    .collect(Collectors.toSet());
+
+            String token = jwtUtil.generateToken(authResult.getName(), roles,15); //15mins
             response.setHeader("Authorization", "Bearer " + token);
 
             // return Refresh token along with short-lived token
 
-            String refreshToken = jwtUtil.generateToken(authResult.getName(), 7 * 24 * 60); //7day
+            String refreshToken = jwtUtil.generateToken(authResult.getName(), roles, 7 * 24 * 60); //7day
             // Set Refresh Token in HttpOnly Cookie
             // we can also send it in response body but then client has to store it in local storage or in-memory
             Cookie refreshCookie = new Cookie("refreshToken", refreshToken);
