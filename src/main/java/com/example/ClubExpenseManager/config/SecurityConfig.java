@@ -67,7 +67,7 @@ public class SecurityConfig {
                                 "/swagger-ui.html"
                         ).permitAll() // to allow swagger endpoints
 
-                        .requestMatchers("/auth/sign-up").permitAll() // allow registration
+                        .requestMatchers("/api/auth/sign-up").permitAll() // allow registration
                         .anyRequest().authenticated()
                 )
                 .csrf(csrf -> csrf.disable())
