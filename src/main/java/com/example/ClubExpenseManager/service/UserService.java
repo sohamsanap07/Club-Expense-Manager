@@ -33,6 +33,11 @@ public class UserService {
         return userRepository.findByRole(role);
     }
 
+    public Optional<User> findUserById(Long id) {
+        return userRepository.findById(id);
+    }
+
+
     public long countActiveUsers() {
         return userRepository.countActiveUsers();
     }

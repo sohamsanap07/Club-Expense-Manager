@@ -21,6 +21,9 @@ public class ClubService {
     }
 
     public Club createClub(Club club, User creator) {
+        if (club.getDescription() == null || club.getDescription().trim().isEmpty()) {
+            throw new IllegalArgumentException("Club description is required");
+        }
         club.setAdmin(creator);
         // Roles in JWT, assume creator already has ROLE_ADMIN for this club context
         club.getMembers().add(creator);

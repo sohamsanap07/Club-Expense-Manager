@@ -27,6 +27,10 @@ public class Club {
     @JoinColumn(name = "admin_id")
     private User admin;
 
+    @Column(length = 1000, nullable = false)
+    private String description;
+
+
     @ManyToMany
     @JoinTable(name = "club_members",
             joinColumns = @JoinColumn(name = "club_id"),

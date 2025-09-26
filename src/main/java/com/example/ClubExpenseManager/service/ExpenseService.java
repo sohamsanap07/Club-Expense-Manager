@@ -73,6 +73,11 @@ public class ExpenseService {
         return expenseRepository.findByRequesterAndExpenseDateBetween(user, start, end);
     }
 
+    public Expense getExpenseById(Long expenseId) {
+        return expenseRepository.findById(expenseId)
+                .orElseThrow(() -> new RuntimeException("Expense not found"));
+    }
+
     public BigDecimal getTotalExpensesByUser(User user) {
         return expenseRepository.getTotalExpensesByRequester(user);
     }
