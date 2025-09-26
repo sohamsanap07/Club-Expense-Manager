@@ -1,6 +1,7 @@
 // Expense.java
 package com.example.ClubExpenseManager.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -38,9 +39,11 @@ public class Expense {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
+    @JsonBackReference  // Back to User.expenses
     private User requester;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "club_id", nullable = false)
+    @JsonBackReference  // Back to Club.expenses
     private Club club;
 }

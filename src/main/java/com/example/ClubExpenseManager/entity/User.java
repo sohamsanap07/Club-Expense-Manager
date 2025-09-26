@@ -1,6 +1,8 @@
 // User.java
 package com.example.ClubExpenseManager.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 import org.springframework.security.core.GrantedAuthority;
@@ -38,9 +40,11 @@ public class User implements UserDetails {
     private Set<Role> roles;
 
     @ManyToMany(mappedBy = "members")
+    @JsonIgnore
     private Set<Club> clubs;
 
     @OneToMany(mappedBy = "requester", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference  // Owns expenses in user, pair with @JsonBackReference in Expense
     private Set<Expense> expenses;
 
     @Override

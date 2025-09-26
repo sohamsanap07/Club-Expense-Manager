@@ -1,6 +1,7 @@
-// Club.java
 package com.example.ClubExpenseManager.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -35,8 +36,10 @@ public class Club {
     @JoinTable(name = "club_members",
             joinColumns = @JoinColumn(name = "club_id"),
             inverseJoinColumns = @JoinColumn(name = "user_id"))
+    @JsonIgnore // Break many-to-many cycle effectively here
     private Set<User> members = new HashSet<>();
 
     @OneToMany(mappedBy = "club", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference  // Owns expenses side, paired with @JsonBackReference
     private List<Expense> expenses;
 }
